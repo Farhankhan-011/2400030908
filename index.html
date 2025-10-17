@@ -1,0 +1,36 @@
+import React, { useState, useEffect } from "react";
+
+const StudentInfo = () => {
+  const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
+
+  useEffect(() => {
+    const handleResize = () => setIsMobile(window.innerWidth < 768);
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
+  const student = {
+    name: "Mohammad Farhan Khan",
+    roll: "2400030908",
+    course: "B.Tech"
+  };
+
+  return (
+    <div
+      style={{
+        display: "flex",
+        flexDirection: isMobile ? "column" : "row",
+        gap: "10px",
+        padding: "10px",
+        border: "1px solid #ccc",
+        maxWidth: "500px"
+      }}
+    >
+      <div><strong>Name:</strong> {student.name}</div>
+      <div><strong>Roll:</strong> {student.roll}</div>
+      <div><strong>Course:</strong> {student.course}</div>
+    </div>
+  );
+};
+
+export default StudentInfo;
